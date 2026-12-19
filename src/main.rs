@@ -17,22 +17,28 @@ fn main() -> gtk::glib::ExitCode {
 }
 
 fn build_window(app: &adw::Application) {
-    let settings = gtk::Box::new(gtk::Orientation::Vertical, 18);
-    settings.set_hexpand(true);
-    settings.set_valign(gtk::Align::Center);
-    if let Some(group) = appearance_group() {
+    let settings = gtk::Box::new(gtk::Orientation::Vertical, 28);
+        if let Some(group) = appearance_group() {
         settings.append(&group);
     }
     settings.append(&system_group());
     settings.append(&startup_group());
 
-    let content = gtk::Box::new(gtk::Orientation::Horizontal, 36);
-    content.set_margin_top(24);
-    content.set_margin_bottom(24);
-    content.set_margin_start(32);
-    content.set_margin_end(32);
+    let clamp = adw::Clamp::builder()
+        .maximum_size(440)
+        .tightening_threshold(400)
+        .hexpand(true)
+        .valign(gtk::Align::Center)
+        .child(&settings)
+        .build();
+
+    let content = gtk::Box::new(gtk::Orientation::Horizontal, 64);
+    content.set_margin_top(40);
+    content.set_margin_bottom(40);
+    content.set_margin_start(56);
+    content.set_margin_end(56);
     content.append(&greeting());
-    content.append(&settings);
+    content.append(&clamp);
 
     let scroller = gtk::ScrolledWindow::builder()
         .hscrollbar_policy(gtk::PolicyType::Never)
@@ -47,23 +53,24 @@ fn build_window(app: &adw::Application) {
     adw::ApplicationWindow::builder()
         .application(app)
         .title("Nexonix Welcome")
-        .default_width(800)
+        .default_width(980)
+        .default_height(580)
         .content(&toolbar)
         .build()
         .present();
 }
 
 fn greeting() -> gtk::Box {
-    let column = gtk::Box::new(gtk::Orientation::Vertical, 12);
-    column.set_width_request(280);
+    let column = gtk::Box::new(gtk::Orientation::Vertical, 16);
+    column.set_width_request(360);
     column.set_valign(gtk::Align::Center);
 
-    let logo = gtk::Image::builder().icon_name("nexonix-logo").pixel_size(96).build();
+    let logo = gtk::Image::builder().icon_name("nexonix-logo").pixel_size(144).build();
     let title = gtk::Label::builder()
         .label("Welcome to Nexonix Linux")
         .wrap(true)
         .justify(gtk::Justification::Center)
-        .css_classes(["title-2"])
+        .css_classes(["title-1"])
         .build();
     let text = gtk::Label::builder()
         .label("A calm graphite desktop built on Debian and GNOME. Make yourself at home.")
