@@ -18,7 +18,7 @@
   - Check: `cargo check`
 
 - [x] feat: add the first-run behaviour
-  - Do: `src/state.rs` with the disabled marker (`is_disabled()`, `set_disabled(bool)`, directory from `glib::user_config_dir()` or `XDG_CONFIG_HOME`), an `adw::SwitchRow` "Show this window at login" and a "Get started" button that closes the window, and the `--autostart` argument handling (exit at once when disabled). Unit tests for the marker with a temporary directory.
+  - Do: `src/state.rs` with the disabled marker (`is_disabled()`, `set_disabled(bool)`, directory from `glib::user_config_dir()` or `XDG_CONFIG_HOME`), an `adw::SwitchRow` "Show this window at login", and the `--autostart` argument handling (exit at once when disabled). Unit tests for the marker with a temporary directory.
   - Done when: with the switch off, `--autostart` exits without a window; without `--autostart` the window always opens.
   - Check: `cargo test`
 
