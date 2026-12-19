@@ -1,0 +1,14 @@
+Source: nexonix-welcome
+Section: gnome
+Priority: optional
+Maintainer: Nexonix Linux <packages@nexonix.invalid>
+Build-Depends: debhelper-compat (= 13), cargo, rustc (>= 1.85), libgtk-4-dev, libadwaita-1-dev, pkg-config
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: nexonix-welcome
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, nexonix-branding
+Description: First-run welcome app for Nexonix Linux
+ Greets the user at the first login, switches between dark and light theme
+ and shows the Nexonix version and kernel.

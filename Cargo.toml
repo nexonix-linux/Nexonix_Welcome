@@ -1,0 +1,9 @@
+[package]
+name = "nexonix-welcome"
+version = "0.1.0"
+edition = "2021"
+description = "First-run welcome app for Nexonix Linux"
+
+[dependencies]
+gtk = { version = "0.10", package = "gtk4", features = ["v4_18"] }
+adw = { version = "0.8", package = "libadwaita", features = ["v1_7"] }
