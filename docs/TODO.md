@@ -17,7 +17,7 @@
   - Done when: toggling the switch changes the system colour scheme and the window follows it; the app does not crash without the schema.
   - Check: `cargo check`
 
-- [ ] feat: add the first-run behaviour
+- [x] feat: add the first-run behaviour
   - Do: `src/state.rs` with the disabled marker (`is_disabled()`, `set_disabled(bool)`, directory from `glib::user_config_dir()` or `XDG_CONFIG_HOME`), an `adw::SwitchRow` "Show this window at login" and a "Get started" button that closes the window, and the `--autostart` argument handling (exit at once when disabled). Unit tests for the marker with a temporary directory.
   - Done when: with the switch off, `--autostart` exits without a window; without `--autostart` the window always opens.
   - Check: `cargo test`

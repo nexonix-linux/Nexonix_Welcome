@@ -1,3 +1,4 @@
+mod state;
 mod system;
 
 use adw::prelude::*;
@@ -6,9 +7,13 @@ use gtk::gio;
 const APP_ID: &str = "com.nexonix.Welcome";
 
 fn main() -> gtk::glib::ExitCode {
+    let autostart = std::env::args().any(|arg| arg == "--autostart");
+    if autostart && state::is_disabled() {
+        return gtk::glib::ExitCode::SUCCESS;
+    }
     let app = adw::Application::builder().application_id(APP_ID).build();
     app.connect_activate(build_window);
-    app.run()
+    app.run_with_args(&["nexonix-welcome"])
 }
 
 fn build_window(app: &adw::Application) {
@@ -18,10 +23,24 @@ fn build_window(app: &adw::Application) {
         page.add(&group);
     }
     page.add(&system_group());
+    page.add(&startup_group());
+    page.set_vexpand(true);
+
+    let start = gtk::Button::builder()
+        .label("Get started")
+        .halign(gtk::Align::Center)
+        .margin_top(12)
+        .margin_bottom(24)
+        .css_classes(["suggested-action", "pill"])
+        .build();
+
+    let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    content.append(&page);
+    content.append(&start);
 
     let toolbar = adw::ToolbarView::new();
     toolbar.add_top_bar(&adw::HeaderBar::new());
-    toolbar.set_content(Some(&page));
+    toolbar.set_content(Some(&content));
 
     let window = adw::ApplicationWindow::builder()
         .application(app)
@@ -30,6 +49,10 @@ fn build_window(app: &adw::Application) {
         .default_height(640)
         .content(&toolbar)
         .build();
+    start.connect_clicked({
+        let window = window.clone();
+        move |_| window.close()
+    });
     window.present();
 }
 
@@ -66,6 +89,17 @@ fn appearance_group() -> Option<adw::PreferencesGroup> {
     let group = adw::PreferencesGroup::builder().title("Appearance").build();
     group.add(&row);
     Some(group)
+}
+
+fn startup_group() -> adw::PreferencesGroup {
+    let row = adw::SwitchRow::builder().title("Show this window at login").build();
+    row.set_active(!state::is_disabled());
+    row.connect_active_notify(|row| {
+        let _ = state::set_disabled(!row.is_active());
+    });
+    let group = adw::PreferencesGroup::new();
+    group.add(&row);
+    group
 }
 
 fn system_group() -> adw::PreferencesGroup {
