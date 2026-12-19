@@ -24,7 +24,7 @@
 
 ## chore: packaging
 
-- [ ] chore: package nexonix-welcome and add it to the ISO build
+- [x] chore: package nexonix-welcome and add it to the ISO build
   - Do: `data/com.nexonix.Welcome.desktop` (Icon `nexonix-logo`), `data/nexonix-welcome-autostart.desktop` installed to `/etc/xdg/autostart/` with `Exec=nexonix-welcome --autostart`, `debian/` (debhelper, `cargo build --release`, Depends on `nexonix-branding`), extend `../Nexonix_Linux/packages/build.sh` to build sibling `Nexonix_*` folders that have a `debian/` directory, and add `nexonix-welcome` to the ISO package list. Document the quick way of installing the `.deb` into a running VM in `../Nexonix_Linux/build/README.md`.
   - Done when: `packages/build.sh` produces `nexonix-welcome_*.deb` and the `.deb` installs in the VM and opens from the app menu.
   - Check: `dpkg-deb --info` on the built package.

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Nexonix Welcome
+Comment=Say hello to Nexonix Linux
+Exec=nexonix-welcome
+Icon=nexonix-logo
+Terminal=false
+Categories=GNOME;GTK;System;
+StartupNotify=true

@@ -1,0 +1,2 @@
+data/applications/com.nexonix.Welcome.desktop usr/share/applications/
+data/autostart/nexonix-welcome.desktop etc/xdg/autostart/
