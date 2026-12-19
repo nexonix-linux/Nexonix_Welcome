@@ -2,7 +2,7 @@
 
 ## feat: welcome window
 
-- [ ] chore: scaffold the GTK4 and libadwaita project
+- [x] chore: scaffold the GTK4 and libadwaita project
   - Do: `Cargo.toml` (package `nexonix-welcome`, `gtk4` and `libadwaita` crates for GTK 4.18 and libadwaita 1.7), `src/main.rs` creating an `adw::Application` with id `com.nexonix.Welcome` and an empty `adw::ApplicationWindow` titled "Nexonix Welcome" (520x640).
   - Done when: the window opens in WSLg and closes cleanly.
   - Check: `cargo check`
