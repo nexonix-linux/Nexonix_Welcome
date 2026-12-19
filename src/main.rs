@@ -1,6 +1,7 @@
 mod system;
 
 use adw::prelude::*;
+use gtk::gio;
 
 const APP_ID: &str = "com.nexonix.Welcome";
 
@@ -13,6 +14,9 @@ fn main() -> gtk::glib::ExitCode {
 fn build_window(app: &adw::Application) {
     let page = adw::PreferencesPage::new();
     page.add(&greeting_group());
+    if let Some(group) = appearance_group() {
+        page.add(&group);
+    }
     page.add(&system_group());
 
     let toolbar = adw::ToolbarView::new();
@@ -38,6 +42,30 @@ fn greeting_group() -> adw::PreferencesGroup {
     let group = adw::PreferencesGroup::new();
     group.add(&status);
     group
+}
+
+fn appearance_group() -> Option<adw::PreferencesGroup> {
+    const SCHEMA: &str = "org.gnome.desktop.interface";
+    const KEY: &str = "color-scheme";
+    gio::SettingsSchemaSource::default()?.lookup(SCHEMA, true)?;
+
+    let settings = gio::Settings::new(SCHEMA);
+    let row = adw::SwitchRow::builder().title("Dark theme").build();
+    row.set_active(settings.string(KEY) == "prefer-dark");
+
+    let writer = settings.clone();
+    row.connect_active_notify(move |row| {
+        let value = if row.is_active() { "prefer-dark" } else { "default" };
+        let _ = writer.set_string(KEY, value);
+    });
+    let row_follow = row.clone();
+    settings.connect_changed(Some(KEY), move |settings, key| {
+        row_follow.set_active(settings.string(key) == "prefer-dark");
+    });
+
+    let group = adw::PreferencesGroup::builder().title("Appearance").build();
+    group.add(&row);
+    Some(group)
 }
 
 fn system_group() -> adw::PreferencesGroup {

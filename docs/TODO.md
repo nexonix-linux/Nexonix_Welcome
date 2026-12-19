@@ -12,7 +12,7 @@
   - Done when: the window shows the Nexonix name, version and kernel; values fall back to "Unknown" when a file is missing.
   - Check: `cargo test`
 
-- [ ] feat: add the appearance switch
+- [x] feat: add the appearance switch
   - Do: an "Appearance" group with an `adw::SwitchRow` "Dark theme" bound to `color-scheme` through `gio::Settings`; look the schema up with `gio::SettingsSchemaSource` first and skip the group when `org.gnome.desktop.interface` is missing.
   - Done when: toggling the switch changes the system colour scheme and the window follows it; the app does not crash without the schema.
   - Check: `cargo check`
