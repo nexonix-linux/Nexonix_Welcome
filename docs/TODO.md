@@ -7,7 +7,7 @@
   - Done when: the window opens in WSLg and closes cleanly.
   - Check: `cargo check`
 
-- [ ] feat: show the greeting and system information
+- [x] feat: show the greeting and system information
   - Do: `src/system.rs` with `os_release()` (parse `PRETTY_NAME` and `VERSION_ID` from `/etc/os-release`, unquote values) and `kernel()` (read `/proc/sys/kernel/osrelease`). Window content: `adw::StatusPage` with icon `nexonix-logo`, title and short paragraph, then a "System" `adw::PreferencesGroup` with two rows. Unit tests for the parser.
   - Done when: the window shows the Nexonix name, version and kernel; values fall back to "Unknown" when a file is missing.
   - Check: `cargo test`
