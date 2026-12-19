@@ -18,7 +18,7 @@ fn main() -> gtk::glib::ExitCode {
 
 fn build_window(app: &adw::Application) {
     let settings = gtk::Box::new(gtk::Orientation::Vertical, 28);
-        if let Some(group) = appearance_group() {
+    if let Some(group) = appearance_group() {
         settings.append(&group);
     }
     settings.append(&system_group());
@@ -65,7 +65,10 @@ fn greeting() -> gtk::Box {
     column.set_width_request(360);
     column.set_valign(gtk::Align::Center);
 
-    let logo = gtk::Image::builder().icon_name("nexonix-logo").pixel_size(144).build();
+    let logo = gtk::Image::builder()
+        .icon_name("nexonix-logo")
+        .pixel_size(144)
+        .build();
     let title = gtk::Label::builder()
         .label("Welcome to Nexonix Linux")
         .wrap(true)
@@ -95,7 +98,11 @@ fn appearance_group() -> Option<adw::PreferencesGroup> {
 
     let writer = settings.clone();
     row.connect_active_notify(move |row| {
-        let value = if row.is_active() { "prefer-dark" } else { "default" };
+        let value = if row.is_active() {
+            "prefer-dark"
+        } else {
+            "default"
+        };
         let _ = writer.set_string(KEY, value);
     });
     let row_follow = row.clone();
@@ -109,7 +116,9 @@ fn appearance_group() -> Option<adw::PreferencesGroup> {
 }
 
 fn startup_group() -> adw::PreferencesGroup {
-    let row = adw::SwitchRow::builder().title("Show this window at login").build();
+    let row = adw::SwitchRow::builder()
+        .title("Show this window at login")
+        .build();
     row.set_active(!state::is_disabled());
     row.connect_active_notify(|row| {
         let _ = state::set_disabled(!row.is_active());
@@ -129,7 +138,10 @@ fn system_group() -> adw::PreferencesGroup {
 
 fn info_row(title: &str, value: &str) -> adw::ActionRow {
     let row = adw::ActionRow::builder().title(title).build();
-    let label = gtk::Label::builder().label(value).css_classes(["dim-label"]).build();
+    let label = gtk::Label::builder()
+        .label(value)
+        .css_classes(["dim-label"])
+        .build();
     row.add_suffix(&label);
     row
 }
