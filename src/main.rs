@@ -17,54 +17,64 @@ fn main() -> gtk::glib::ExitCode {
 }
 
 fn build_window(app: &adw::Application) {
-    let page = adw::PreferencesPage::new();
-    page.add(&greeting_group());
+    let settings = gtk::Box::new(gtk::Orientation::Vertical, 18);
+    settings.set_hexpand(true);
+    settings.set_valign(gtk::Align::Center);
     if let Some(group) = appearance_group() {
-        page.add(&group);
+        settings.append(&group);
     }
-    page.add(&system_group());
-    page.add(&startup_group());
-    page.set_vexpand(true);
+    settings.append(&system_group());
+    settings.append(&startup_group());
 
-    let start = gtk::Button::builder()
-        .label("Get started")
-        .halign(gtk::Align::Center)
-        .margin_top(12)
-        .margin_bottom(24)
-        .css_classes(["suggested-action", "pill"])
+    let content = gtk::Box::new(gtk::Orientation::Horizontal, 36);
+    content.set_margin_top(24);
+    content.set_margin_bottom(24);
+    content.set_margin_start(32);
+    content.set_margin_end(32);
+    content.append(&greeting());
+    content.append(&settings);
+
+    let scroller = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .propagate_natural_height(true)
+        .child(&content)
         .build();
-
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    content.append(&page);
-    content.append(&start);
 
     let toolbar = adw::ToolbarView::new();
     toolbar.add_top_bar(&adw::HeaderBar::new());
-    toolbar.set_content(Some(&content));
+    toolbar.set_content(Some(&scroller));
 
-    let window = adw::ApplicationWindow::builder()
+    adw::ApplicationWindow::builder()
         .application(app)
         .title("Nexonix Welcome")
-        .default_width(520)
-        .default_height(640)
+        .default_width(800)
         .content(&toolbar)
-        .build();
-    start.connect_clicked({
-        let window = window.clone();
-        move |_| window.close()
-    });
-    window.present();
+        .build()
+        .present();
 }
 
-fn greeting_group() -> adw::PreferencesGroup {
-    let status = adw::StatusPage::builder()
-        .icon_name("nexonix-logo")
-        .title("Welcome to Nexonix Linux")
-        .description("A calm graphite desktop built on Debian and GNOME. Make yourself at home.")
+fn greeting() -> gtk::Box {
+    let column = gtk::Box::new(gtk::Orientation::Vertical, 12);
+    column.set_width_request(280);
+    column.set_valign(gtk::Align::Center);
+
+    let logo = gtk::Image::builder().icon_name("nexonix-logo").pixel_size(96).build();
+    let title = gtk::Label::builder()
+        .label("Welcome to Nexonix Linux")
+        .wrap(true)
+        .justify(gtk::Justification::Center)
+        .css_classes(["title-2"])
         .build();
-    let group = adw::PreferencesGroup::new();
-    group.add(&status);
-    group
+    let text = gtk::Label::builder()
+        .label("A calm graphite desktop built on Debian and GNOME. Make yourself at home.")
+        .wrap(true)
+        .justify(gtk::Justification::Center)
+        .css_classes(["dim-label"])
+        .build();
+    column.append(&logo);
+    column.append(&title);
+    column.append(&text);
+    column
 }
 
 fn appearance_group() -> Option<adw::PreferencesGroup> {
