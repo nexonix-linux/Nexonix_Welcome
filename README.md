@@ -1,7 +1,7 @@
 # Nexonix Welcome
 
 <p align="center">
-  <img src="assets/icon/icon.svg" alt="Nexonix Photo icon" width="128">
+  <img src="assets/icon/icon.svg" alt="Nexonix Welcome icon" width="128">
 </p>
 
 A small first-run welcome app for Nexonix Linux.
